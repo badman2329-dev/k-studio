@@ -1,6 +1,7 @@
 const LOG='kstudio-log',CFG='kstudio-cfg',PIC='kstudio-pic',SHELL='kstudio-shell',OWN=['./','icon-192.png','icon-512.png','apple-touch-icon.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(SHELL).then(c=>c.addAll(OWN)).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('message',e=>{if(e.data==='ver')e.ports[0]?.postMessage('3')});
 const tellAll=async m=>{for(const w of await self.clients.matchAll({type:'window',includeUncontrolled:true}))w.postMessage(m)};
 self.addEventListener('push',e=>e.waitUntil((async()=>{
   let d={};try{d=e.data?e.data.json():{}}catch(x){}
